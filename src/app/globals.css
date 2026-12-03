@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 24rem;
+}
+
+@font-face {
+  font-family: "Maglite";
+  src:
+    url("/fonts/maglite/Maglite.otf") format("opentype"),
+    url("/fonts/maglite/Maglite.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aesthetic Script";
+  src:
+    url("/fonts/aesthetic/aesthetic-script.otf") format("opentype"),
+    url("/fonts/aesthetic/aesthetic-script.ttf") format("truetype"),
+    url("/fonts/aesthetic/Aesthetic%20Script.otf") format("opentype"),
+    url("/fonts/aesthetic/Aesthetic%20Script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aesthetic";
+  src:
+    url("/fonts/aesthetic/aesthetic-script.otf") format("opentype"),
+    url("/fonts/aesthetic/aesthetic-script.ttf") format("truetype"),
+    url("/fonts/aesthetic/Aesthetic%20Script.otf") format("opentype"),
+    url("/fonts/aesthetic/Aesthetic%20Script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Elegante Classica";
+  src:
+    url("/fonts/elegante/elegante-classica.ttf") format("truetype"),
+    url("/fonts/elegante/Elegante%20Classica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Elegante";
+  src:
+    url("/fonts/elegante/elegante-classica.ttf") format("truetype"),
+    url("/fonts/elegante/Elegante%20Classica.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@keyframes flap-top-fall {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flap-bottom-land {
+  0% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes flap-top-shade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes flap-bottom-shade {
+  0% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-card-flip-top {
+  will-change: transform;
+  transform-origin: bottom center !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  animation: flap-top-fall 0.28s cubic-bezier(0.35, 0, 0.65, 0.15) forwards !important;
+}
+
+.animate-card-flip-bottom {
+  will-change: transform;
+  transform-origin: top center !important;
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+  animation: flap-bottom-land 0.28s cubic-bezier(0.15, 0.85, 0.35, 1) 0.26s both !important;
+}
+
+.animate-flap-shade-top {
+  animation: flap-top-shade 0.28s cubic-bezier(0.35, 0, 0.65, 0.15) forwards !important;
+}
+
+.animate-flap-shade-bottom {
+  animation: flap-bottom-shade 0.28s cubic-bezier(0.15, 0.85, 0.35, 1) 0.26s both !important;
+}
+
+button * {
+  pointer-events: none;
+}
+
+[data-no-flip="true"] {
+  cursor: pointer;
+}
